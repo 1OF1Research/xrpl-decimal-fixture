@@ -1,8 +1,11 @@
 # MANIFEST.sha256 - sha256 and byte size for every file in this fixture,
 # except this manifest itself (a file cannot carry its own hash).
 # Generated 2026-12-19 after the recorded test run; verify with: sha256sum -c on the hash column.
+# Correction 2026-12-19: README.md was corrected after a firsthand check against
+# xrpl@6.0.0-beta.1 (the return shape is a BigNumber object, not a plain string);
+# the README.md line below carries the corrected file's hash and size.
 036f92ae32be6d9bdc6f08276f278c43f9f0141ef1f1bba5484e2a74b0dc6e60  1070 bytes  LICENSE
-352facd82397f98a3f767fcb2a08d313089c616878cc217fcdfd747d26e3500c  6133 bytes  README.md
+dba3037f44d16ca63b231f57b22a939e0fa833991d1bfabea94d77b090cbe275  7077 bytes  README.md
 bc712ba0e8d9020c43ca88281b309a5daf495874a2d9da9ac25684a5b2fa272b  3937 bytes  RUN-RECORD.md
 1078f19fec2766d39d2ab78a19357432e6173eb8d67b12cf786cac658488ba1c  387 bytes  package.json
 1ce91ebaa9758030b04b78e017943fddf881ab8ddfbeb4025036cadbb7a21dc1  5434 bytes  src/xrp-decimal.js
