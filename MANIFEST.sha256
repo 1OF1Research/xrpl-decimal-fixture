@@ -1,0 +1,9 @@
+# MANIFEST.sha256 - sha256 and byte size for every file in this fixture,
+# except this manifest itself (a file cannot carry its own hash).
+# Generated 2026-12-19 after the recorded test run; verify with: sha256sum -c on the hash column.
+036f92ae32be6d9bdc6f08276f278c43f9f0141ef1f1bba5484e2a74b0dc6e60  1070 bytes  LICENSE
+352facd82397f98a3f767fcb2a08d313089c616878cc217fcdfd747d26e3500c  6133 bytes  README.md
+bc712ba0e8d9020c43ca88281b309a5daf495874a2d9da9ac25684a5b2fa272b  3937 bytes  RUN-RECORD.md
+1078f19fec2766d39d2ab78a19357432e6173eb8d67b12cf786cac658488ba1c  387 bytes  package.json
+1ce91ebaa9758030b04b78e017943fddf881ab8ddfbeb4025036cadbb7a21dc1  5434 bytes  src/xrp-decimal.js
+4cd83fbbe97bf4dcf05a6608c02838ba3a18d7082b8d03d14d403c3538962940  6738 bytes  test/xrp-decimal.test.js
