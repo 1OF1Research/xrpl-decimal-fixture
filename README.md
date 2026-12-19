@@ -7,13 +7,22 @@ ever touching a value.
 ## What changed in xrpl.js 6.0.0
 
 In xrpl.js 6.0.0 (XRPLF/xrpl.js, `packages/xrpl/HISTORY.md`), `dropsToXrp()`
-and `getXrpBalance()` changed their return type: they now return **decimal
-strings** instead of JavaScript numbers.
+and `getXrpBalance()` changed their return type: the amount no longer comes
+back as a JavaScript number. The published history describes the new return
+as the amount in decimal form; checked firsthand against the 6.0.0 beta
+(6.0.0-beta.1, offline), what the caller actually receives is a **BigNumber
+object** whose string form is the exact decimal text — `"1.5"` for
+1,500,000 drops. Not a number, and not a plain string either.
 
 That is the right direction for correctness — a JS number cannot hold every
 XRP amount exactly — but it breaks code written against the old return type
-in three quiet ways. Code that used to receive a number and now receives a
-string does not throw; it just starts giving wrong answers.
+in quiet ways. The moment an amount is handled the old way — forced through
+`Number()`, compared or sorted as plain text after any string conversion (a
+template string, JSON, storage), or tested with `===` against a number —
+the code does not throw; it just starts giving wrong answers. The three
+failure shapes below are the ones that bite, and they are the shapes this
+fixture is built to remove: normalise the amount once, to a plain exact
+decimal string, and do the arithmetic there.
 
 ## The three failure shapes
 
@@ -137,14 +146,18 @@ proves the JS failure shapes.
 
 ## Honest bound
 
-This fixture **models the documented string semantics** of the xrpl.js
-6.0.0 change — decimal-string amounts at drops precision — from the
-library's published history. It does **not** import xrpl.js, does not talk
-to any network or ledger, and does not verify xrpl.js itself. It proves
-that, given amounts in that documented shape, the arithmetic here is exact
-and the three failure shapes above are real and are avoided. Checking a
-specific installed xrpl.js build's output against these semantics is a
-separate step, owed by whoever runs the migration.
+This fixture **models the decimal-form semantics** of the xrpl.js 6.0.0
+change — amounts at drops precision, normalised to plain decimal strings —
+from the library's published history. The fixture itself does not import
+xrpl.js and does not talk to any network or ledger. Separately, the
+fixture's amounts were checked firsthand against the real library at
+6.0.0-beta.1 (offline, no wallet): every value checked agreed exactly, and
+that check is what established the BigNumber return shape described above.
+The beta is not the final release; the same check is owed once more against
+xrpl.js 6.0.0 final when it publishes, and until then the return-shape
+finding above is a beta finding, not a final-release fact. Checking a
+specific installed build's output at migration time remains a step owed by
+whoever runs the migration.
 
 ## Licence
 
