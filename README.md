@@ -9,10 +9,13 @@ ever touching a value.
 In xrpl.js 6.0.0 (XRPLF/xrpl.js, `packages/xrpl/HISTORY.md`), `dropsToXrp()`
 and `getXrpBalance()` changed their return type: the amount no longer comes
 back as a JavaScript number. The published history describes the new return
-as the amount in decimal form; checked firsthand against the 6.0.0 beta
-(6.0.0-beta.1, offline), what the caller actually receives is a **BigNumber
+as the amount in decimal form. Checked firsthand against the 6.0.0 beta
+(6.0.0-beta.1, offline), what the caller received was a **BigNumber
 object** whose string form is the exact decimal text — `"1.5"` for
-1,500,000 drops. Not a number, and not a plain string either.
+1,500,000 drops. Checked again against the final release (6.0.0, installed
+from npm and run offline on 2026-12-26), `dropsToXrp()` returns a **plain
+string** — the exact decimal text itself. The BigNumber shape was a beta
+shape; it did not survive to the final.
 
 That is the right direction for correctness — a JS number cannot hold every
 XRP amount exactly — but it breaks code written against the old return type
@@ -152,10 +155,10 @@ from the library's published history. The fixture itself does not import
 xrpl.js and does not talk to any network or ledger. Separately, the
 fixture's amounts were checked firsthand against the real library at
 6.0.0-beta.1 (offline, no wallet): every value checked agreed exactly, and
-that check is what established the BigNumber return shape described above.
-The beta is not the final release; the same check is owed once more against
-xrpl.js 6.0.0 final when it publishes, and until then the return-shape
-finding above is a beta finding, not a final-release fact. Checking a
+that check established the beta's BigNumber return shape described above.
+The same check was run once more against the final release (6.0.0,
+2026-12-26): every value checked agreed exactly, and the final's
+`dropsToXrp()` returns a plain string, as described above. Checking a
 specific installed build's output at migration time remains a step owed by
 whoever runs the migration.
 
